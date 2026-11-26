@@ -1,32 +1,44 @@
 # 🧠 StockMind
 
-> **Autonomous AI trading agent for xStocks.** Powered by Kraken CLI + Gemini 2.5 Flash with a real-time React dashboard.
+> **Autonomous AI trading agent for xStocks.** Powered by Kraken CLI + Gemini 2.5 Flash, featuring a real-time React dashboard.
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB) ![React](https://img.shields.io/badge/React-18+-61DAFB) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688) ![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75B2) ![SQLite](https://img.shields.io/badge/SQLite-Database-003B57) ![Mode](https://img.shields.io/badge/Mode-Paper%20%2F%20Live-22c55e)
+## 🛠️ Tech Stack
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Google Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=for-the-badge)](https://recharts.org/)
+[![Kraken](https://img.shields.io/badge/Kraken-5741D9?style=for-the-badge)](https://www.kraken.com/)
+
+![Trading Mode](https://img.shields.io/badge/Mode-Paper%20%2F%20Live-22c55e?style=for-the-badge)
 
 ---
 
 ## 🚀 Features
 
-- **AI-Powered Decisions**: Uses Google Gemini 2.5 Flash for intelligent trading decisions
-- **Technical Analysis**: RSI, MACD, SMA indicators for market signals
-- **Real-Time Dashboard**: React frontend with live WebSocket updates
-- **Paper & Live Trading**: Switch between simulation and real trading modes
-- **News Sentiment**: Integrates NewsAPI for market sentiment analysis
-- **Kraken Integration**: Executes trades via Kraken CLI
-- **SQLite Database**: Persistent decision history and tracking
-- **Dynamic Configuration**: Real-time leverage and position size adjustment via dashboard
-- **Risk Management**: Automatic take profit (+5%) and stop loss (-3%) on every trade
+- **AI-Powered Decisions:** Uses Google Gemini 2.5 Flash to generate intelligent trading decisions.
+- **Technical Analysis:** RSI, MACD, and SMA indicators for market signals.
+- **Real-Time Dashboard:** React frontend with live WebSocket updates.
+- **Paper & Live Trading:** Switch between simulation and real trading modes.
+- **News Sentiment:** Integrates NewsAPI for market sentiment analysis.
+- **Kraken Integration:** Executes trades through Kraken CLI.
+- **SQLite Database:** Persistent decision history and tracking.
+- **Dynamic Configuration:** Adjust leverage and position size in real time through the dashboard.
+- **Risk Management:** Automatic take profit (+5%) and stop loss (-3%) on every trade.
 
 ---
 
 ## 📋 Requirements
 
 - **Python 3.11+**
-- [Kraken CLI](https://github.com/krakenfx/kraken-cli) installed and in `PATH`
-- **Node.js 18+** (for the frontend)
-- Google AI Studio [API Key](https://aistudio.google.com/app/apikey) (Gemini)
-- NewsAPI [API Key](https://newsapi.org/) (optional, for sentiment analysis)
+- [Kraken CLI](https://github.com/krakenfx/kraken-cli) installed and available in `PATH`.
+- **Node.js 18+** (for the frontend).
+- Google AI Studio [API Key](https://aistudio.google.com/app/apikey) (Gemini).
+- NewsAPI [API Key](https://newsapi.org/) (optional, for sentiment analysis).
 
 ---
 
@@ -41,7 +53,7 @@ cd stock-mind
 
 ### 2. Environment Configuration
 
-Copy the example environment file and fill in your API keys:
+Copy the example environment file and add your API keys.
 
 **Windows PowerShell:**
 
@@ -85,7 +97,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-> **Note:** If activation fails on Windows due to execution policy, run: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+> **Note:** If activation fails on Windows due to execution policy, run:
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
 ### 4. Frontend Dependencies
 
@@ -111,29 +124,29 @@ cd ..
 
 ### Quick Start (WSL/Linux)
 
-Use the provided startup script to run all components at once:
+Use the provided startup script to launch all components at once:
 
 ```bash
 chmod +x start.sh
 ./start.sh
 ```
 
-This will start:
+This starts:
 
 - Trading Agent
-- FastAPI Backend (http://localhost:8000)
-- React Frontend (http://localhost:5173)
+- FastAPI Backend (`http://localhost:8000`)
+- React Frontend (`http://localhost:5173`)
 
 Press `Ctrl+C` to stop all services.
 
-### Manual Startup (3 terminals)
+### Manual Startup (3 Terminals)
 
-If you prefer to run components separately:
+If you prefer to run each component separately:
 
 **Terminal 1: Trading Agent**
 
 ```bash
-# Activate virtual environment first
+# Activate the virtual environment first
 source .venv/bin/activate  # Linux/macOS
 # or
 .\.venv\Scripts\Activate.ps1  # Windows
@@ -145,7 +158,7 @@ python -m agent.main
 **Terminal 2: FastAPI Backend**
 
 ```bash
-# Activate virtual environment first
+# Activate the virtual environment first
 source .venv/bin/activate  # Linux/macOS
 # or
 .\.venv\Scripts\Activate.ps1  # Windows
@@ -161,37 +174,37 @@ cd frontend
 npm run dev
 ```
 
-The frontend will be available at `http://localhost:5173`
+The frontend will be available at `http://localhost:5173`.
 
 ---
 
 ## 📊 Architecture
 
-```
+```text
 StockMind/
-├── agent/              # Trading agent logic
-│   ├── brain.py       # Gemini AI decision engine
-│   ├── signals.py     # Technical indicators (RSI, MACD, SMA)
-│   ├── executor.py    # Kraken CLI trade execution + dynamic config
-│   ├── db.py          # SQLite database operations
-│   └── main.py        # Main trading loop + take profit/stop loss
-├── api/               # FastAPI backend
-│   └── server.py      # REST API + WebSocket server + config endpoints
-├── frontend/          # React dashboard
+├── agent/                  # Trading agent logic
+│   ├── brain.py            # Gemini AI decision engine
+│   ├── signals.py          # Technical indicators (RSI, MACD, SMA)
+│   ├── executor.py         # Kraken CLI execution + dynamic config
+│   ├── db.py               # SQLite database operations
+│   └── main.py             # Main trading loop + TP/SL
+├── api/                    # FastAPI backend
+│   └── server.py           # REST API + WebSocket + config endpoints
+├── frontend/               # React dashboard
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── ConfigPanel.jsx      # Dynamic configuration panel
-│   │   │   ├── ReasoningFeed.jsx   # Live decision feed
-│   │   │   ├── Portfolio.jsx        # Portfolio display
-│   │   │   └── PnLChart.jsx        # P&L chart
+│   │   │   ├── ConfigPanel.jsx
+│   │   │   ├── ReasoningFeed.jsx
+│   │   │   ├── Portfolio.jsx
+│   │   │   └── PnLChart.jsx
 │   │   ├── App.jsx
 │   │   └── api.js
 │   └── public/
 │       └── favicon.svg
-├── start.sh           # Quick startup script (WSL/Linux)
-├── .env.example       # Environment template
-├── requirements.txt   # Python dependencies
-└── package.json       # Node.js dependencies
+├── start.sh                # Quick startup script (WSL/Linux)
+├── .env.example            # Environment template
+├── requirements.txt        # Python dependencies
+└── package.json            # Node.js dependencies
 ```
 
 ---
@@ -200,57 +213,65 @@ StockMind/
 
 ### Trading Mode
 
-Set `MODE` in `.env`:
+Set `MODE` in your `.env` file:
 
-- `paper` - Simulation mode (no real trades)
-- `live` - Real trading with Kraken
+- `paper` — Simulation mode (no real trades).
+- `live` — Real trading through Kraken.
 
-The dashboard displays a **Paper** or **Live** badge based on this setting.
+The dashboard displays a **Paper** or **Live** badge according to this setting.
 
 ### API Endpoints
 
-- `GET /decisions` - Get recent trading decisions
-- `GET /config` - Get current trading mode, leverage, and max position percentage
-- `POST /config` - Update leverage (1-10) and max position percentage (1-25%)
-- `GET /balance` - Get current portfolio balance
-- `WS /ws` - WebSocket for real-time updates
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/decisions` | Retrieve recent trading decisions |
+| GET | `/config` | Get current trading mode, leverage, and maximum position percentage |
+| POST | `/config` | Update leverage (1–10) and maximum position percentage (1–25%) |
+| GET | `/balance` | Retrieve current portfolio balance |
+| WS | `/ws` | WebSocket connection for real-time updates |
 
 ### Environment Variables
 
-| Variable            | Description                   | Default                 |
-| ------------------- | ----------------------------- | ----------------------- |
-| `GEMINI_API_KEY`    | Google Gemini API key         | Required                |
-| `KRAKEN_API_KEY`    | Kraken API key                | Required                |
-| `KRAKEN_API_SECRET` | Kraken API secret             | Required                |
-| `NEWS_API_KEY`      | NewsAPI key for sentiment     | Optional                |
-| `TICKER`            | Trading pair ticker           | `PF_NVDAXUSD`           |
-| `INTERVAL_MINUTES`  | Trading loop interval         | `15`                    |
-| `MODE`              | Trading mode (paper/live)     | `paper`                 |
-| `FUTURES_LEVERAGE`  | Default leverage (1-10)       | `5`                     |
-| `MAX_POSITION_PCT`  | Default max position % (1-25) | `10`                    |
-| `API_BASE_URL`      | FastAPI backend URL for agent | `http://localhost:8000` |
-| `STOCKMIND_DB_PATH` | SQLite database path          | `stockmind.db`          |
+| Variable | Description | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Google Gemini API key | Required |
+| `KRAKEN_API_KEY` | Kraken API key | Required |
+| `KRAKEN_API_SECRET` | Kraken API secret | Required |
+| `NEWS_API_KEY` | NewsAPI key for sentiment analysis | Optional |
+| `TICKER` | Trading pair ticker | `PF_NVDAXUSD` |
+| `INTERVAL_MINUTES` | Trading loop interval | `15` |
+| `MODE` | Trading mode (paper/live) | `paper` |
+| `FUTURES_LEVERAGE` | Default leverage (1–10) | `5` |
+| `MAX_POSITION_PCT` | Maximum position percentage (1–25) | `10` |
+| `API_BASE_URL` | FastAPI backend URL for the agent | `http://localhost:8000` |
+| `STOCKMIND_DB_PATH` | SQLite database path | `stockmind.db` |
 
 ---
 
-## 🎨 Tech Stack
+## 🧰 Technology Overview
 
 ### Backend
 
-- **FastAPI** - Modern Python web framework
-- **Uvicorn** - ASGI server
-- **SQLite** - Database
-- **Google Gemini 2.5 Flash** - AI decision engine
-- **Kraken CLI** - Trade execution
-- **pandas & pandas-ta** - Technical analysis
+- **FastAPI** — Modern Python web framework.
+- **Uvicorn** — ASGI server.
+- **SQLite** — Lightweight database.
+- **Google Gemini 2.5 Flash** — AI decision engine.
+- **Kraken CLI** — Trade execution.
+- **pandas & pandas-ta** — Technical analysis.
 
 ### Frontend
 
-- **React 18** - UI library
-- **Vite** - Build tool
-- **TailwindCSS** - Styling
-- **Recharts** - Data visualization
-- **WebSocket API** - Real-time updates
+- **React 18** — UI library.
+- **Vite** — Development and build tool.
+- **Tailwind CSS** — Utility-first styling.
+- **Recharts** — Data visualization.
+- **WebSocket API** — Real-time updates.
+
+---
+
+## ⚠️ Risk Disclaimer
+
+StockMind supports both simulated and live trading. Live mode involves real financial risk, and automated trading decisions can result in losses. Always review your configuration and understand the risks before enabling live trading.
 
 ---
 
@@ -262,7 +283,7 @@ This project is open source and available under the MIT License.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Feel free to submit a Pull Request.
 
 ---
 
